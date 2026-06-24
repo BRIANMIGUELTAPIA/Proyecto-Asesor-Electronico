@@ -1,0 +1,74 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow">
+      <div class="card-body p-5">
+
+        <!-- Encabezado -->
+        <div class="text-center mb-4">
+          <i class="fas fa-microchip fa-3x text-primary mb-3"></i>
+          <h2 class="fw-bold">Iniciar Sesión</h2>
+          <p class="text-muted">Accede a AsesoraPC</p>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+          {{ errorMessage }}
+          <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Cerrar"></button>
+        </div>
+
+        <!-- Formulario -->
+        <form (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+          <div class="mb-3">
+            <label for="correo" class="form-label">Correo electrónico</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+              <input type="email" id="correo" class="form-control"
+                     [(ngModel)]="correo" name="correo" required placeholder="tu@email.com">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label">Contraseña</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-lock"></i></span>
+              <input type="password" id="password" class="form-control"
+                     [(ngModel)]="password" name="password" required placeholder="••••••••">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 mb-3" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Entrar</span>
+            <span *ngIf="isLoading"><i class="fas fa-spinner fa-spin me-2"></i>Verificando...</span>
+          </button>
+        </form>
+
+        <!-- Enlace a registro -->
+        <div class="text-center mb-3">
+          <small class="text-muted">¿No tienes cuenta?</small><br>
+          <a routerLink="/register" class="fw-semibold">Regístrate aquí</a>
+        </div>
+
+        <!-- Acceso rápido demo -->
+        <div class="border-top pt-3 mt-3">
+          <p class="text-center text-muted small mb-2">Acceso rápido para la demo:</p>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="loginRapido('user')">
+              <i class="fas fa-user me-2"></i> Usuario Normal
+            </button>
+            <button type="button" class="btn btn-outline-warning btn-sm" (click)="loginRapido('admin')">
+              <i class="fas fa-user-shield me-2"></i> Administrador
+            </button>
+          </div>
+          <p class="text-center text-muted mt-2" style="font-size: 0.75rem;">
+            Contraseña de ambos: <strong>123456</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-3">
+      <small class="text-muted">Parcial Angular • Universidad de Barranquilla 2026</small>
+    </div>
+  </div>
+</div>

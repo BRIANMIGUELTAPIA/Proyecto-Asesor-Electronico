@@ -1,0 +1,74 @@
+/* Contenedor principal */
+.auth-container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Tarjeta */
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Encabezado */
+h2.fw-bold {
+  font-size: 1.8rem;
+  color: #0d6efd;
+}
+
+p.text-muted {
+  font-size: 0.95rem;
+}
+
+/* Inputs */
+.input-group-text {
+  background-color: #f8f9fa;
+  border-right: none;
+}
+
+.form-control {
+  border-left: none;
+  box-shadow: none !important;
+}
+
+.form-control:focus {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25) !important;
+}
+
+/* Botón principal */
+.btn-primary {
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7 !important;
+}
+
+/* Botones demo */
+.btn-outline-secondary,
+.btn-outline-warning {
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #e9ecef !important;
+}
+
+.btn-outline-warning:hover {
+  background-color: #fff3cd !important;
+}
+
+/* Alertas */
+.alert {
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+small.text-muted {
+  font-size: 0.8rem;
+}
